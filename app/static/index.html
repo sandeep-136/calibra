@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CalibrateLab: can you trust a model's probabilities?</title>
+<meta name="description" content="A reliability diagram, ECE, Brier score and log loss for a classifier's probabilities, with temperature scaling, Platt scaling and isotonic regression compared on simulated data or your own scores.">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="tag">CALIBRATELAB</p>
+  <h1>When a model says 80%, is it right 80% of the time?</h1>
+  <p class="sub">Pick a kind of miscalibration, fix it three ways, and see on held-out data which fix helps and when a fix does harm.</p>
+</div></header>
+<main class="wrap">
+  <section class="panel">
+    <p class="lbl">What is wrong with the model's scores</p><div class="chips" id="presets"></div><p class="muted" id="pdesc"></p>
+    <p class="lbl">Rows used to fit the fix</p><div class="chips" id="sizes"></div>
+    <div class="row"><span class="seed">sample <b id="sd">1</b></span><button class="btn" id="ns">New sample</button></div>
+  </section>
+  <section class="panel"><h2>Reliability diagram</h2>
+    <p class="muted">Each dot is a group of test rows with similar scores. On the dotted diagonal, the score matches how often the outcome really happened.</p>
+    <div class="chips" id="methods"></div>
+    <div id="chart" class="chart"></div><div id="legend" class="legend"></div></section>
+  <section class="panel"><h2>Scores on held-out test data</h2><p class="muted" id="rnote"></p><div id="scores" class="tblw"></div></section>
+  <section class="panel"><h2>How the methods compare (generated data)</h2><div id="bench"><p class="muted">Loading...</p></div></section>
+  <section class="panel"><h2>Try your own scores</h2>
+    <p class="muted">Paste one row per line: a predicted probability between 0 and 1, then the true label 0 or 1. Half the rows fit each fix and half measure it. Nothing is stored.</p>
+    <textarea id="up" spellcheck="false" placeholder="score,label&#10;0.91,1&#10;0.35,0&#10;..."></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="go">Calibrate these</button><button class="btn" id="ex">Fill example</button></div>
+    <div id="uo" style="margin-top:10px"></div>
+  </section>
+  <section class="panel notes"><h2>Read this before trusting a number</h2><ul>
+    <li>The data here is simulated: true log-odds drawn from a normal distribution, and a model that reports a stretched, squeezed or shifted version of them. Real models are messier.</li>
+    <li>ECE uses 10 equal-width bins, so it depends on the bin choice and has a noise floor. With 5,000 test rows even a perfect model scores about 1.5%.</li>
+    <li>Temperature scaling has one parameter and cannot fix a shifted base rate. Platt scaling has two and can. Isotonic regression has no shape limit, so it needs more rows and can make good scores worse.</li>
+    <li>Calibration does not change how well a model ranks cases. It changes whether the numbers can be read as probabilities. If the data shifts later, calibration can drift again.</li>
+    <li>If you paste your own rows, use scores the model did not train on. Scores from its training data will look better than they are.</li>
+  </ul></section>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar &middot; <a href="https://github.com/sandeep-136/calibratelab" target="_blank" rel="noopener">source</a> &middot; free hosting, the first load after idle can take up to a minute</p></footer>
+<script src="/static/app.js"></script>
+</body></html>
