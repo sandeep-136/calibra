@@ -1,6 +1,6 @@
-# CalibrateLab
+# Calibra
 
-When a classifier says 80%, is it right about 80% of the time? CalibrateLab draws a reliability diagram, computes ECE, Brier score and log loss, and compares three ways of fixing probabilities: temperature scaling, Platt scaling and isotonic regression. Use simulated models with a known flaw, or paste your own `score,label` rows.
+When a classifier says 80%, is it right about 80% of the time? Calibra draws a reliability diagram, computes ECE, Brier score and log loss, and compares three ways of fixing probabilities: temperature scaling, Platt scaling and isotonic regression. Use simulated models with a known flaw, or paste your own `score,label` rows.
 
 Live demo: https://calibratelab.onrender.com (free hosting, the first load after idle can take up to a minute)
 

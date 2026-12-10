@@ -13,7 +13,7 @@ from . import calib, evaluate, parse, sim
 BASE = os.path.dirname(os.path.abspath(__file__))
 COMMIT = (os.environ.get("RENDER_GIT_COMMIT") or "dev")[:7]
 
-app = FastAPI(title="CalibrateLab", docs_url=None, redoc_url=None)
+app = FastAPI(title="Calibra", docs_url=None, redoc_url=None)
 
 
 class Upload(BaseModel):
