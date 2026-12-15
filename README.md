@@ -6,7 +6,7 @@ Live demo: https://calibratelab.onrender.com (free hosting, the first load after
 
 ![Reliability diagram on a phone](docs/mobile-chart.png)
 
-## What is in it
+## What it is
 
 - Metrics from scratch with NumPy: Brier score, log loss, equal-width-bin ECE, reliability bins.
 - Temperature scaling (1 parameter, golden-section search), Platt scaling (2 parameters, damped Newton's method on log loss), isotonic regression (pool-adjacent-violators). No scikit-learn.
@@ -48,7 +48,7 @@ What it shows in this setup:
 - Calibration does not change how well a model ranks cases. It changes whether the numbers can be read as probabilities.
 - Pasted rows should come from data the model did not train on.
 
-## Run it
+## How to run it
 
 ```
 pip install -r requirements-dev.txt
